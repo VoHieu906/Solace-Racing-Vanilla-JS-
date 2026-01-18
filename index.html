@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanilla JS Race</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>Solace Racing (Vanilla JS)</h1>
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div class="debug-panel">
+      <h2>Live Data (Debug)</h2>
+      <div id="statsGrid" class="stats-grid">
+        <!-- Stats injected here -->
+      </div>
+    </div>
+
+    <div class="instructions">
+      <p><strong>Green:</strong> Cars receive data and move.</p>
+      <p><strong>Red:</strong> Cars stop for 5s and ignore data.</p>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+
+</html>
