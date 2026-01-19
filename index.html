@@ -13,8 +13,12 @@
     <h1>Solace Racing (Vanilla JS)</h1>
     <div class="canvas-wrapper">
       <canvas id="gameCanvas"></canvas>
-    </div>
 
+    </div>
+    <div style="text-align:center; margin-top:12px;">
+      <button id="toggleGameBtn" class="game-btn">Start</button>
+      <button id="resetGameBtn" class="game-btn">Reset</button>
+    </div>
     <div class="debug-panel">
       <h2>Live Data (Debug)</h2>
       <div id="statsGrid" class="stats-grid">
@@ -22,10 +26,6 @@
       </div>
     </div>
 
-    <div class="instructions">
-      <p><strong>Green:</strong> Cars receive data and move.</p>
-      <p><strong>Red:</strong> Cars stop for 5s and ignore data.</p>
-    </div>
   </div>
   <script type="module" src="src/main.js"></script>
 </body>

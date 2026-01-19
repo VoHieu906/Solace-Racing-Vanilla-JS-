@@ -29,6 +29,27 @@ h1 {
     overflow: hidden;
 }
 
+.game-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    color: #fff;
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.game-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
 canvas {
     display: block;
 }

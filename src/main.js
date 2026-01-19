@@ -15,8 +15,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     startMockStream(game);
 
-    // Optional: Expose game to window for debugging
-    window.game = game;
+    const toggleBtn = document.getElementById('toggleGameBtn');
+
+    toggleBtn.addEventListener('click', () => {
+        if (game.isPaused) {
+            game.startGame();
+            toggleBtn.textContent = 'Stop';
+        } else {
+            game.stopGame();
+            toggleBtn.textContent = 'Start';
+        }
+    });
+
+    const resetBtn = document.getElementById('resetGameBtn');
+    resetBtn.addEventListener('click', () => {
+        game.resetGame();
+    });
+
 });
 
 function resize(canvas) {

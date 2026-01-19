@@ -8,35 +8,81 @@ export class RacingGame {
             visualProgress: 0,
             isStopped: false,
             stopUntil: null,
-            lastMessageTime: 0
+            lastMessageTime: 0,
         }));
         this.lights = [];
+        this.isPaused = true;
+        this.isFinished = false;
+        this.winner = null;
+    }
+
+    startGame() {
+        if (this.isFinished) {
+            this.resetGame();
+        }
+        this.isPaused = false;
+    }
+
+
+    stopGame() {
+        this.isPaused = true;
+
+        this.cars.forEach(car => {
+            car.isStopped = false;
+            car.stopUntil = null;
+        });
+    }
+
+
+    endGame(winningCar) {
+        this.isFinished = true;
+        this.winner = winningCar;
+        this.stopGame();
+
+        this.cars.forEach((car) => {
+            car.isStopped = true;
+            car.stopUntil = null;
+        })
+
+        alert(`🏆 Car ${winningCar.id} WIN!`);
+    }
+
+    resetGame() {
+        this.isFinished = false;
+        this.winner = null;
+        this.lights = [];
+
+        this.cars.forEach(car => {
+            car.progress = 0;
+            car.visualProgress = 0;
+            car.isStopped = false;
+            car.stopUntil = null;
+        });
     }
 
     updateCarData(racerId, newProgress) {
+        if (this.isPaused || this.isFinished) return;
+
         const car = this.cars[racerId];
         if (!car) return;
 
         car.lastMessageTime = Date.now();
 
-        if (car.isStopped) {
-            // Check if we should resume
-            if (Date.now() >= car.stopUntil) {
-                car.isStopped = false;
-                car.stopUntil = null;
-                // Resume updating if new data is fresher/ahead
-                if (newProgress > car.progress) car.progress = newProgress;
-            }
-        } else {
-            if (newProgress > car.progress) car.progress = newProgress;
+        if (!car.isStopped && newProgress > car.progress) {
+            car.progress = Math.min(newProgress, 100);
+
         }
     }
 
-    tick(dt) {
+
+    tick(deltaTime) {
+        if (this.isPaused || this.isFinished) return;
+
         const now = Date.now();
 
-        // 1. Check resumes
         for (const car of this.cars) {
+
+            // 1. Resume stopped car (red light)
             if (car.isStopped && car.stopUntil && now >= car.stopUntil) {
                 car.isStopped = false;
                 car.stopUntil = null;
@@ -45,16 +91,29 @@ export class RacingGame {
             // 2. Interpolate visual position
             if (!car.isStopped) {
                 const diff = car.progress - car.visualProgress;
+
                 if (Math.abs(diff) > 0.01) {
-                    const speed = 0.05 * (dt / 16);
+                    const speed = 0.05 * (deltaTime / 16);
                     car.visualProgress += diff * speed;
                 }
             }
+
+            // 3. WIN CHECK
+            if (
+                car.progress >= 100 &&
+                car.visualProgress >= 99.9 &&
+                !this.isFinished
+            ) {
+                car.visualProgress = 100;
+                this.endGame(car);
+                return; // stop processing further cars
+            }
         }
 
-        // 3. Collision checks
+        // 4. Collision checks
         this.checkLightCollisions(now);
     }
+
 
     checkLightCollisions(now) {
         for (const light of this.lights) {
@@ -78,11 +137,6 @@ export class RacingGame {
 
         car.isStopped = true;
         car.stopUntil = now + duration;
-    }
-
-    stopSingleCar = (carId, duration = 5000) => {
-        const car = this.cars[carId];
-        this.stopCar(car, duration);
     }
 
     redLightStop(car) {

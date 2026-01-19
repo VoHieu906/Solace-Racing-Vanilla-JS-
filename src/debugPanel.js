@@ -57,7 +57,7 @@ export class DebugPanel {
                 el.valTarget.textContent = car.progress.toFixed(2);
 
                 // Latency
-                if (car.lastMessageTime > 0) {
+                if (car.lastMessageTime > 0 && !this.game.isPaused && !this.game.isFinished) {
                     const ago = now - car.lastMessageTime;
                     el.valLatency.textContent = `${ago}ms ago`;
                 }
