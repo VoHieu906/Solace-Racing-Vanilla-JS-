@@ -1,7 +1,6 @@
 import { RacingGame } from './game.js';
 import { GameRenderer } from './renderer.js';
 import { startMockStream } from './solaceMock.js';
-import { DebugPanel } from './debugPanel.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('gameCanvas');
@@ -11,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const game = new RacingGame();
 
     new GameRenderer(canvas, game);
-    new DebugPanel(game); // Init debug panel
 
     startMockStream(game);
 

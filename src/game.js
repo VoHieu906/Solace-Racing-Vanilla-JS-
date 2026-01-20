@@ -106,11 +106,11 @@ export class RacingGame {
             ) {
                 car.visualProgress = 100;
                 this.endGame(car);
-                return; // stop processing further cars
+                return;
             }
         }
 
-        // 4. Collision checks
+
         this.checkLightCollisions(now);
     }
 
@@ -126,7 +126,7 @@ export class RacingGame {
             const dist = light.position - car.visualProgress;
 
             // If running into the light (within 2 units)
-            if (dist < 2 && dist > -1) {
+            if (dist < 1 && dist > -1) {
                 this.redLightStop(car, now);
             }
         }
@@ -157,8 +157,7 @@ export class RacingGame {
 
         if (car.progress >= 95) return;
 
-        // Spawn 15-35 units ahead
-        const pos = Math.min(car.progress + 5 + Math.random() * 20, 95);
+        const pos = Math.min(car.progress + 5 + Math.random() * 2, 95);
 
         const light = {
             id: Date.now(),

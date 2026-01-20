@@ -18,7 +18,7 @@ export function startMockStream(game) {
     // Generate Traffic Lights
     setInterval(() => {
         if (game.isPaused || game.isFinished) return;
-        if (Math.random() > 0.6) {
+        if (Math.random() > 0.5) {
             game.spawnRandomLight();
         }
     }, 2000);

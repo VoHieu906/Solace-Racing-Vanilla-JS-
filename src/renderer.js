@@ -8,17 +8,17 @@ export class GameRenderer {
         this.CAR_WIDTH = 60;
         this.CAR_HEIGHT = 40;
 
-        this.start();
+        this.startRender();
     }
 
-    start() {
+    startRender() {
         let lastTime = 0;
         const loop = (timestamp) => {
-            const dt = timestamp - lastTime;
+            const deltaTime = timestamp - lastTime;
             lastTime = timestamp;
 
             // Update Logic
-            this.game.tick(dt);
+            this.game.tick(deltaTime);
 
             // Draw
             this.draw();
